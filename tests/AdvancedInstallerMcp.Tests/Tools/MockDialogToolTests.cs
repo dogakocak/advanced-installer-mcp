@@ -39,6 +39,23 @@ public sealed class MockDialogToolTests
         report.RootElement.GetProperty("approvalPage").ValueKind.ShouldBe(JsonValueKind.Null);
     }
 
+    // The stand-in banner picture has no size of its own to keep: it covers the banner at every scaling.
+    [Theory]
+    [InlineData(100)]
+    [InlineData(125)]
+    [InlineData(150)]
+    public void The_banner_is_white_from_edge_to_edge(int scaling)
+    {
+        var result = MockDialogTool.MockDialog(Spec, dialog: "SecondDlg", scaling: scaling);
+
+        var png = result.Content.OfType<ImageContentBlock>().Single().DecodedData.ToArray();
+        using var image = new System.Drawing.Bitmap(new MemoryStream(png));
+        var white = System.Drawing.Color.White.ToArgb();
+        image.GetPixel(2, 2).ToArgb().ShouldBe(white);
+        image.GetPixel(image.Width - 3, 2).ToArgb().ShouldBe(white);
+        image.GetPixel(image.Width / 2, 2).ToArgb().ShouldBe(white);
+    }
+
     [Fact]
     public void One_dialog_when_asked()
     {

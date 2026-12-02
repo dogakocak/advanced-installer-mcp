@@ -50,8 +50,9 @@ public static class DialogRenderer
         var width = InstallerUnits.ToPixels(dialog.Width, dpi);
         var height = InstallerUnits.ToPixels(dialog.Height, dpi);
 
+        // A Line has no height of its own: Advanced Installer writes its separators with height 0.
         var drawn = state.Controls
-            .Where(c => c.Visible && c.Control.Width > 0 && c.Control.Height > 0)
+            .Where(c => c.Visible && c.Control.Width > 0 && (c.Control.Height > 0 || c.Control.Type == "Line"))
             .OrderBy(c => BackgroundTypes.Contains(c.Control.Type) ? 0 : 1)
             .ToList();
 
@@ -420,8 +421,7 @@ public static class DialogRenderer
 
         private void Edit(nint dc, Control control, Rect rect, bool enabled)
         {
-            NativeMethods.DrawThemeBackground(EditTheme, dc, NativeMethods.EpEditText,
-                enabled ? NativeMethods.EtsNormal : NativeMethods.EtsDisabled, ref rect, 0);
+            EditFrame(dc, rect, enabled);
 
             var value = PropertyValue(control.Property);
             if (control.Has(ControlAttributes.Password))
@@ -436,11 +436,24 @@ public static class DialogRenderer
             DrawValue(dc, value, Inset(rect, Scale(3)), format, enabled);
         }
 
+        // A disabled box keeps a border and shows the dialog's colour inside, as the real control does. The theme's
+        // disabled edit text part is not that: on Windows 11 it paints a selection colour.
+        private void EditFrame(nint dc, Rect rect, bool enabled)
+        {
+            if (enabled)
+            {
+                NativeMethods.DrawThemeBackground(EditTheme, dc, NativeMethods.EpEditText, NativeMethods.EtsNormal, ref rect, 0);
+                return;
+            }
+
+            NativeMethods.DrawThemeBackground(EditTheme, dc, NativeMethods.EpEditBorderNoScroll, NativeMethods.EpsnDisabled, ref rect, 0);
+            Fill(dc, Inset(rect, 1), NativeMethods.ColorBtnFace);
+        }
+
         private void Combo(nint dc, Control control, Rect rect, bool enabled)
         {
             rect.Bottom = Math.Min(rect.Bottom, rect.Top + LineHeight(dc, "") + Scale(LayoutRules.ComboBoxPadding));
-            NativeMethods.DrawThemeBackground(EditTheme, dc, NativeMethods.EpEditText,
-                enabled ? NativeMethods.EtsNormal : NativeMethods.EtsDisabled, ref rect, 0);
+            EditFrame(dc, rect, enabled);
 
             var arrowWidth = Scale(17);
             var arrow = rect with { Left = Math.Max(rect.Left, rect.Right - arrowWidth - 1), Top = rect.Top + 1, Bottom = rect.Bottom - 1, Right = rect.Right - 1 };

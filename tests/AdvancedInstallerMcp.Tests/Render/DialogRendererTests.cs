@@ -134,6 +134,39 @@ public sealed class DialogRendererTests
                 .Sum(y => Enumerable.Range(area.Left, area.Width).Count(x => image.GetPixel(x, y).GetBrightness() < 0.5f));
     }
 
+    // Advanced Installer's separator lines are Line rows of height 0.
+    [Fact]
+    public void A_line_of_height_zero_is_drawn()
+    {
+        using var plain = ConnectionDialogs.Create();
+        using var withLine = ConnectionDialogs.Create()
+            .WithControl(ConnectionDialogs.Fixed, "Rule", "Line", 0, 266, 370, 0, attributes: 1);
+        var area = Pixels(0, 265, 370, 3);
+
+        var (_, before) = Render(plain, ConnectionDialogs.Fixed);
+        var (_, after) = Render(withLine, ConnectionDialogs.Fixed);
+
+        InkRows(before, area).ShouldBeEmpty();
+        InkRows(after, area).ShouldNotBeEmpty();
+    }
+
+    // A disabled edit box shows the dialog's colour inside, as the real control does; the theme's disabled text
+    // part is a selection colour on Windows 11.
+    [Theory]
+    [InlineData("Edit")]
+    [InlineData("ComboBox")]
+    public void A_disabled_input_box_has_the_dialog_colour_inside(string type)
+    {
+        using var fixture = ConnectionDialogs.Create()
+            .WithControl(ConnectionDialogs.Fixed, "Off", type, 25, 200, 150, 18, attributes: 1, property: "OFF_VALUE");
+
+        var (_, image) = Render(fixture, ConnectionDialogs.Fixed);
+
+        var box = Pixels(25, 200, 150, 18);
+        image.GetPixel(box.Left + 20, box.Top + box.Height / 2).ToArgb().ShouldBe(Background.ToArgb());
+        InkRows(image, box).ShouldNotBeEmpty();
+    }
+
     [Fact]
     public void Pictures_come_from_the_Binary_table()
     {

@@ -62,7 +62,7 @@ public static class MockPackageBuilder
             .ToList();
         var frameRows = wizard
             ? frame.Controls.Select(c => new ControlRow(dialog.Name, c.Name, c.Type, c.X, c.Y, c.Width, c.Height,
-                c.Attributes, c.Property, BannerText(frame, c, dialog), c.Next)).ToList()
+                FrameAttributes(frame, c), c.Property, BannerText(frame, c, dialog), c.Next)).ToList()
             : new List<ControlRow>();
 
         var focusable = body.Where(c => c.Next is null && LayoutRules.FocusableTypes.Contains(c.Type)).ToList();
@@ -112,6 +112,11 @@ public static class MockPackageBuilder
             frameRows[first] = frameRows[first] with { Next = focusable[0].Name };
         }
     }
+
+    // Advanced Installer shows its banner picture at the picture's own size (FixedSize). The plain stand-in has no
+    // size to keep, so it is stretched: otherwise it covers only part of the banner above 100 % scaling.
+    private static int FrameAttributes(WizardFrame frame, FrameControl control) =>
+        control.Name == frame.BannerBitmap ? control.Attributes & ~ControlAttributes.FixedSize : control.Attributes;
 
     private static string? BannerText(WizardFrame frame, FrameControl control, MockDialogSpec dialog) =>
         control.Name == frame.BannerTitle ? control.Text?.Replace("[MockBannerTitle]", dialog.BannerTitle ?? "")

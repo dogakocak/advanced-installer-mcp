@@ -44,7 +44,8 @@ internal static partial class NativeMethods
     public const int ButtonCheckedDisabled = 8;
     public const int EpEditText = 1;
     public const int EtsNormal = 1;
-    public const int EtsDisabled = 4;
+    public const int EpEditBorderNoScroll = 6;
+    public const int EpsnDisabled = 4;
     public const int CpDropDownButtonRight = 6;
     public const int CbxsNormal = 1;
     public const int TsDraw = 2;
