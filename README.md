@@ -13,6 +13,7 @@
   <img alt="Windows" src="https://img.shields.io/badge/platform-Windows-0078D4">
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-000000">
   <img alt="Status: early development" src="https://img.shields.io/badge/status-early%20development-orange">
+  <a href="https://buymeacoffee.com/dogakocak"><img alt="Buy me a coffee" src="https://img.shields.io/badge/buy%20me%20a-coffee-FFDD00"></a>
 </p>
 
 <p align="center">
@@ -239,24 +240,27 @@ Each picture is the tool's own output from [`docs/images/readme/gallery.json`](d
 
 A password `Edit` shows dots. A `ComboBox` shows the selected entry's text.
 
-### Drawn as a labelled placeholder
+### Drawn in a simpler form
 
-These get their content while the install runs (feature trees, disk lists, progress), or are not drawn in detail yet.
-The frame has the right place and size and says what it is, so nobody takes it for the real content.
+What the control says is there; how the real control behaves (scrolling, the text's own fonts, a moving bar) is not.
 
 | Type | Picture | Input | Items |
 |---|---|:-:|:-:|
-| `ListBox` | <img src="docs/images/readme/control-listbox.png" width="250" alt="A frame labelled ListBox"> | ✓ | ✓ |
-| `ListView` | <img src="docs/images/readme/control-listview.png" width="250" alt="A frame labelled ListView"> | | |
-| `SelectionTree` | <img src="docs/images/readme/control-selectiontree.png" width="250" alt="A frame labelled SelectionTree"> | | |
-| `DirectoryList` | <img src="docs/images/readme/control-directorylist.png" width="250" alt="A frame labelled DirectoryList"> | | |
-| `DirectoryCombo` | <img src="docs/images/readme/control-directorycombo.png" width="250" alt="A frame labelled DirectoryCombo"> | | |
-| `VolumeCostList` | <img src="docs/images/readme/control-volumecostlist.png" width="250" alt="A frame labelled VolumeCostList"> | | |
-| `VolumeSelectCombo` | <img src="docs/images/readme/control-volumeselectcombo.png" width="250" alt="A frame labelled VolumeSelectCombo"> | | |
-| `ProgressBar` | <img src="docs/images/readme/control-progressbar.png" width="250" alt="A frame labelled ProgressBar"> | | |
-| `ScrollableText` | <img src="docs/images/readme/control-scrollabletext.png" width="250" alt="A frame labelled ScrollableText"> | | |
-| `Billboard` | <img src="docs/images/readme/control-billboard.png" width="250" alt="A frame labelled Billboard"> | | |
-| `Hyperlink` | <img src="docs/images/readme/control-hyperlink.png" width="250" alt="A frame labelled Hyperlink"> | | |
+| `ListBox` | <img src="docs/images/readme/control-listbox.png" width="250" alt="A list of three entries, the second one selected"> | ✓ | ✓ |
+| `ScrollableText` | <img src="docs/images/readme/control-scrollabletext.png" width="250" alt="A box with two paragraphs of plain text"> | | |
+| `Hyperlink` | <img src="docs/images/readme/control-hyperlink.png" width="250" alt="A line of text with an underlined blue link in it"> | | |
+| `ProgressBar` | <img src="docs/images/readme/control-progressbar.png" width="250" alt="An empty progress bar"> | | |
+
+A `ListBox` shows its entries with the selected one highlighted. `ScrollableText` shows the words of its rich text in
+the dialog's font. A `ProgressBar` is empty, as it is when the page opens.
+
+### Drawn as a labelled placeholder
+
+`ListView`, `SelectionTree`, `DirectoryList`, `DirectoryCombo`, `VolumeCostList`, `VolumeSelectCombo` and `Billboard`
+get their content while the install runs (feature trees, folders, disk lists). The frame has the right place and size
+and says what it is, so nobody takes it for the real content. They all look like this one:
+
+<img src="docs/images/readme/control-selectiontree.png" width="250" alt="A sunken frame with the word SelectionTree inside">
 
 ## Install
 
@@ -348,6 +352,21 @@ dotnet test
 The tests build small MSI packages with `msi.dll` itself and read captured `AdvancedInstaller.com` output, so they
 do not need Advanced Installer. Two opt-in tests use real files: `ADVINST_MCP_REAL_MSI` (a package to read) and
 `ADVINST_MCP_REAL_AIP` (a project that builds cleanly).
+
+## Coffee
+
+`lint_dialog` has one finding left that I cannot fix in code:
+
+```json
+{
+  "rule": "coffee-cup-empty",
+  "severity": "Warning",
+  "message": "'Maintainer' has no coffee left, so the next control type stays a labelled placeholder. Fits at 250 ml (now 0).",
+  "control": "CoffeeCup"
+}
+```
+
+Suggested fix: [buymeacoffee.com/dogakocak](https://buymeacoffee.com/dogakocak). It works unattended, too.
 
 ## License
 

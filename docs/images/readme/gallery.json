@@ -210,7 +210,7 @@
         "name": "ListBox",
         "frame": "none",
         "width": 190,
-        "height": 42,
+        "height": 56,
         "controls": [
           {
             "name": "Sample",
@@ -218,7 +218,7 @@
             "x": 10,
             "y": 6,
             "width": 170,
-            "height": 30,
+            "height": 44,
             "property": "G_LIST",
             "items": [
               {
@@ -238,19 +238,52 @@
         ]
       },
       {
-        "name": "ListView",
+        "name": "Hyperlink",
         "frame": "none",
         "width": 190,
         "height": 42,
         "controls": [
           {
             "name": "Sample",
-            "type": "ListView",
+            "type": "Hyperlink",
+            "x": 10,
+            "y": 15,
+            "width": 170,
+            "height": 12,
+            "text": "Read <a href=\"https://example.com/terms\">the terms</a> first."
+          }
+        ]
+      },
+      {
+        "name": "ProgressBar",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "ProgressBar",
+            "x": 10,
+            "y": 15,
+            "width": 170,
+            "height": 10
+          }
+        ]
+      },
+      {
+        "name": "ScrollableText",
+        "frame": "none",
+        "width": 190,
+        "height": 56,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "ScrollableText",
             "x": 10,
             "y": 6,
             "width": 170,
-            "height": 30,
-            "property": "G_LISTVIEW"
+            "height": 44,
+            "text": "{\\rtf1\\ansi \\b License\\b0\\par You may install and use this software on any number of computers.}"
           }
         ]
       },
@@ -267,137 +300,6 @@
             "y": 6,
             "width": 170,
             "height": 30
-          }
-        ]
-      },
-      {
-        "name": "DirectoryList",
-        "frame": "none",
-        "width": 190,
-        "height": 42,
-        "controls": [
-          {
-            "name": "Sample",
-            "type": "DirectoryList",
-            "x": 10,
-            "y": 6,
-            "width": 170,
-            "height": 30,
-            "property": "G_DIRECTORYLIST"
-          }
-        ]
-      },
-      {
-        "name": "DirectoryCombo",
-        "frame": "none",
-        "width": 190,
-        "height": 42,
-        "controls": [
-          {
-            "name": "Sample",
-            "type": "DirectoryCombo",
-            "x": 10,
-            "y": 12,
-            "width": 170,
-            "height": 16,
-            "property": "G_DIRECTORYCOMBO"
-          }
-        ]
-      },
-      {
-        "name": "VolumeCostList",
-        "frame": "none",
-        "width": 190,
-        "height": 42,
-        "controls": [
-          {
-            "name": "Sample",
-            "type": "VolumeCostList",
-            "x": 10,
-            "y": 6,
-            "width": 170,
-            "height": 30
-          }
-        ]
-      },
-      {
-        "name": "VolumeSelectCombo",
-        "frame": "none",
-        "width": 190,
-        "height": 42,
-        "controls": [
-          {
-            "name": "Sample",
-            "type": "VolumeSelectCombo",
-            "x": 10,
-            "y": 12,
-            "width": 170,
-            "height": 16,
-            "property": "G_VOLUMESELECTCOMBO"
-          }
-        ]
-      },
-      {
-        "name": "ProgressBar",
-        "frame": "none",
-        "width": 190,
-        "height": 42,
-        "controls": [
-          {
-            "name": "Sample",
-            "type": "ProgressBar",
-            "x": 10,
-            "y": 12,
-            "width": 170,
-            "height": 16
-          }
-        ]
-      },
-      {
-        "name": "ScrollableText",
-        "frame": "none",
-        "width": 190,
-        "height": 42,
-        "controls": [
-          {
-            "name": "Sample",
-            "type": "ScrollableText",
-            "x": 10,
-            "y": 6,
-            "width": 170,
-            "height": 30
-          }
-        ]
-      },
-      {
-        "name": "Billboard",
-        "frame": "none",
-        "width": 190,
-        "height": 42,
-        "controls": [
-          {
-            "name": "Sample",
-            "type": "Billboard",
-            "x": 10,
-            "y": 6,
-            "width": 170,
-            "height": 30
-          }
-        ]
-      },
-      {
-        "name": "Hyperlink",
-        "frame": "none",
-        "width": 190,
-        "height": 42,
-        "controls": [
-          {
-            "name": "Sample",
-            "type": "Hyperlink",
-            "x": 10,
-            "y": 12,
-            "width": 170,
-            "height": 16
           }
         ]
       }
