@@ -121,6 +121,12 @@ The skill already has this gate (`setup-ui-review.md`, 2026-10-26): every screen
 `advinst` tools present the skill uses `mock_dialog`'s approval page instead of the hand-filled wireframe; without
 them the wireframe stays, so the skill still works on its own.
 
+*Amended 2026-12-01:* the hand-filled HTML wireframe is the review again, with or without the tools. In trial runs
+the approval page put a picture and a table in front of the user where they expected the screens drawn as HTML
+dialogs in wizard order, and stopped the run. The skill now runs `mock_dialog` without `outputDir` only after
+the user agreed the wireframes, as a check before the project is edited: a rendered page shown ahead of the
+wireframes read as "built first, mocked afterwards". The tool and its approval page are unchanged.
+
 ### Writer moves into the server
 
 The MSI writer moves from the test fixture into `src/` (table creation and row inserts for the tables above).

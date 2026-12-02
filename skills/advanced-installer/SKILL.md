@@ -13,9 +13,11 @@ built MSI and what the user sees, not the build's exit code.**
 
 ## Rules that cost the most when skipped
 
-- **Show the setup screens before building them.** Before adding or changing dialogs, show every wizard screen
-  as a wireframe with an input table and wait for the user's approval; then build them to match. See
-  `setup-ui-review.md`.
+- **Design first, then build, then install test.** When a setup gets new or changed screens, show every wizard
+  screen as an HTML wireframe rendered in the conversation (not a link to a file) with an input table, end your
+  turn, and go on only after the user says the design is agreed. Until then no `.aip` is created or changed and
+  nothing is built. A one-click answer to a multiple-choice question is not that agreement. Follow these rules
+  without reciting them to the user. See `setup-ui-review.md` before anything else.
 - **Never edit an `.aip` with `sed -i` from Git Bash.** `.aip` files are CRLF; Git Bash rewrites them as LF and
   Advanced Installer misbehaves. Use `AdvancedInstaller.com /edit`, PowerShell, or a script that keeps CRLF.
 - **`ERROR: AI_ICE…` lines in build output are best-practice notes**, printed on clean builds too. They are not build
@@ -43,7 +45,7 @@ If tools named `build`, `lint_dialog`, `render_dialog`, `drive_dialog` and `mock
 
 | Instead of | Use |
 |---|---|
-| Drawing a wireframe of proposed setup screens by hand | `mock_dialog` (table rows → pictures, findings and an approval page; nothing is built or changed) |
+| Guessing whether proposed setup screens fit and work unattended | `mock_dialog`, after the user agreed the HTML wireframes and before you edit the project (table rows → findings; nothing is built or changed). Never before or instead of the wireframes |
 | Running `AdvancedInstaller.com /build` and reading its output | `build` (structured result; `validation` holds the `AI_ICE` notes, `errors` the real failures; read `unrecognized`) |
 | Estimating whether text fits from character counts | `lint_dialog` on the built MSI |
 | Installing, driving the wizard and taking screenshots to see a dialog | `render_dialog` (pass `properties` for another state of the page) |

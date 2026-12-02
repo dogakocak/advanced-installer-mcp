@@ -67,9 +67,10 @@ xcopy /E /I skills\advanced-installer <your project>\.claude\skills\advanced-ins
 anything, and saves a screenshot: the real look, when `render_dialog`'s approximation is not enough.
 
 Before an agent builds setup screens, `setup-ui-review.md` has it show every screen, say which control it chose for
-each value and why, and give the command line for an unattended install. With the server installed the review is
-`mock_dialog`'s approval page; without it, a wireframe drawn only with controls MSI has (`wireframe-template.html`).
-It builds the dialogs after the user approves.
+each value and why, and give the command line for an unattended install. The review is an HTML page with every
+screen drawn as a dialog, only with controls MSI has (`wireframe-template.html`). It builds the dialogs
+after the user approves; with the server installed it first runs `mock_dialog` on the agreed screens, as a check
+that the texts fit and the inputs work unattended.
 
 ## Does it help?
 

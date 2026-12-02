@@ -42,6 +42,25 @@ A label with `[Property]` references is only a lower bound when the property is 
 - If the MSI has an `MsiEmbeddedUI` row with attribute 1, users see that embedded UI, and the `Dialog` table is only
   the fallback.
 
+## Changing which pages the install wizard has
+
+Seen with Advanced Installer 24.1, classic theme, on a project edited as XML. Do not search for this again:
+
+- **The install wizard always opens with the dialog named `WelcomeDlg`.** Advanced Installer sequences it itself
+  and the build crashes (no usable message) when the `WelcomeDlg.aip` fragment row is removed. A wizard without a
+  Welcome page is made by building the first input page **on** `WelcomeDlg`: hide its stock `Bitmap`, `Title` and
+  `Description` controls with `ControlCondition` rows (`Hide`, condition `1`), add the banner controls of a normal
+  page (banner Bitmap, title Text, description Text, Line) and the page's own controls, with `Order` values below
+  the stock buttons' (they start at 100). Its Next, Back (disabled) and Cancel stay.
+- **The folder page goes by removing its fragment row** (`FolderDlg.aip`) and the `ControlEvent` rows of
+  `WelcomeDlg` and `FolderDlg`.
+- **The "Ready to install" page is skipped, not removed**: `VerifyReadyDlg` also serves maintenance and patching.
+  Remove only its `ControlEvent` rows with condition `AI_INSTALL`; the last input page's `Install` button publishes
+  `EndDialog` `Return` itself.
+- Then chain your pages with `NewDialog` events in both directions. A page that is skipped needs two conditioned
+  `NewDialog` rows on the Next before it and two on the Back after it.
+- A build that crashes after a project edit: rebuild the unedited project first, then add your edits in halves.
+
 ## Seeing a dialog without installing
 
 Run `show-dialog.ps1` (next to this file):
