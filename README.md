@@ -13,7 +13,6 @@
   <img alt="Windows" src="https://img.shields.io/badge/platform-Windows-0078D4">
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-000000">
   <img alt="Status: early development" src="https://img.shields.io/badge/status-early%20development-orange">
-  <a href="https://buymeacoffee.com/dogakocak"><img alt="Buy me a coffee" src="https://img.shields.io/badge/buy%20me%20a-coffee-FFDD00"></a>
 </p>
 
 <p align="center">
@@ -24,6 +23,35 @@
   <sub>A page that does not exist yet, drawn by <code>mock_dialog</code> from <a href="docs/images/readme/hero.json">a JSON spec</a>:
   no project edited, nothing built, nothing installed.</sub>
 </p>
+
+## Coffee
+
+`lint_dialog` has one finding left that I cannot fix in code:
+
+```json
+{
+  "rule": "coffee-cup-empty",
+  "severity": "Warning",
+  "message": "'Maintainer' has no coffee left. Fits at 250 ml (now 0).",
+  "control": "CoffeeCup"
+}
+```
+
+<table align="center">
+  <tr>
+    <td align="center">
+      Suggested fix. It works unattended, too.<br><br>
+      <a href="https://www.buymeacoffee.com/dogakocak">
+        <img src="https://cdn.buymeacoffee.com/buttons/v2/default-blue.png" alt="Buy Me A Coffee" height="50">
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://www.buymeacoffee.com/dogakocak">
+        <img src="https://github.com/user-attachments/assets/7e515680-28ed-49e3-b662-f72fee5c1316" alt="Buy Me A Coffee QR code" width="110">
+      </a>
+    </td>
+  </tr>
+</table>
 
 ## How it fits together
 
@@ -352,21 +380,6 @@ dotnet test
 The tests build small MSI packages with `msi.dll` itself and read captured `AdvancedInstaller.com` output, so they
 do not need Advanced Installer. Two opt-in tests use real files: `ADVINST_MCP_REAL_MSI` (a package to read) and
 `ADVINST_MCP_REAL_AIP` (a project that builds cleanly).
-
-## Coffee
-
-`lint_dialog` has one finding left that I cannot fix in code:
-
-```json
-{
-  "rule": "coffee-cup-empty",
-  "severity": "Warning",
-  "message": "'Maintainer' has no coffee left, so the next control type stays a labelled placeholder. Fits at 250 ml (now 0).",
-  "control": "CoffeeCup"
-}
-```
-
-Suggested fix: [buymeacoffee.com/dogakocak](https://buymeacoffee.com/dogakocak). It works unattended, too.
 
 ## License
 
