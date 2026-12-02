@@ -30,6 +30,9 @@ public sealed class MsiSession : IDisposable
             throw new FileNotFoundException("MSI package not found.", path);
         }
 
+        // MsiOpenPackage answers 1619 for a path with forward slashes.
+        path = Path.GetFullPath(path);
+
         // Nothing the engine might show (an error box from an action) may open a window in a server process.
         NativeMethods.MsiSetInternalUI(NativeMethods.UiLevelNone, 0);
         MsiException.ThrowIfFailed(

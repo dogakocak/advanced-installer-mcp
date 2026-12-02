@@ -101,6 +101,39 @@ public sealed class DialogRendererTests
         InkRows(image, Pixels(20, 60, 230, 20)).ShouldNotBeEmpty();
     }
 
+    // Transparent text blends its smoothed edges with what is under it. Blended with anything but the picture,
+    // every edge pixel comes out dark and the text looks bold.
+    [Fact]
+    public void Transparent_text_over_a_picture_is_as_thin_as_on_the_dialog_face()
+    {
+        using var white = new Bitmap(8, 8);
+        using (var g = Graphics.FromImage(white))
+        {
+            g.Clear(Color.White);
+        }
+
+        using var png = new MemoryStream();
+        white.Save(png, ImageFormat.Png);
+
+        const string label = "Enter the values written to the settings file.";
+        using var fixture = ConnectionDialogs.Create()
+            .WithBinary("Banner", png.ToArray())
+            .WithControl(ConnectionDialogs.Fixed, "BannerBitmap", "Bitmap", 0, 0, 370, 44, "Banner", attributes: 1)
+            .WithControl(ConnectionDialogs.Fixed, "OverPicture", "Text", 25, 25, 280, 12, label, attributes: 65539)
+            .WithControl(ConnectionDialogs.Fixed, "OnFace", "Text", 25, 200, 280, 12, label, attributes: 3);
+
+        var (_, image) = Render(fixture, ConnectionDialogs.Fixed);
+
+        var overPicture = Dark(image, Pixels(25, 25, 280, 12));
+        var onFace = Dark(image, Pixels(25, 200, 280, 12));
+        onFace.ShouldBeGreaterThan(0);
+        overPicture.ShouldBeLessThan(onFace * 13 / 10);
+
+        static int Dark(Bitmap image, Rectangle area) =>
+            Enumerable.Range(area.Top, area.Height)
+                .Sum(y => Enumerable.Range(area.Left, area.Width).Count(x => image.GetPixel(x, y).GetBrightness() < 0.5f));
+    }
+
     [Fact]
     public void Pictures_come_from_the_Binary_table()
     {

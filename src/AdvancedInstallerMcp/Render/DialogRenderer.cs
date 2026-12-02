@@ -50,35 +50,34 @@ public static class DialogRenderer
         var width = InstallerUnits.ToPixels(dialog.Width, dpi);
         var height = InstallerUnits.ToPixels(dialog.Height, dpi);
 
+        var drawn = state.Controls
+            .Where(c => c.Visible && c.Control.Width > 0 && c.Control.Height > 0)
+            .OrderBy(c => BackgroundTypes.Contains(c.Control.Type) ? 0 : 1)
+            .ToList();
+
         // No alpha channel: GDI does not write one, so the surface has none either.
-        using var bitmap = new Bitmap(Math.Max(1, width), Math.Max(1, height), PixelFormat.Format32bppRgb);
-        using (var graphics = Graphics.FromImage(bitmap))
+        using var pictures = new Bitmap(Math.Max(1, width), Math.Max(1, height), PixelFormat.Format32bppRgb);
+        using (var graphics = Graphics.FromImage(pictures))
         {
             graphics.Clear(ColorTranslator.FromWin32((int)NativeMethods.GetSysColor(NativeMethods.ColorBtnFace)));
-
-            var drawn = state.Controls
-                .Where(c => c.Visible && c.Control.Width > 0 && c.Control.Height > 0)
-                .OrderBy(c => BackgroundTypes.Contains(c.Control.Type) ? 0 : 1)
-                .ToList();
-
             foreach (var control in drawn.Where(c => PictureTypes.Contains(c.Control.Type)))
             {
                 painter.Picture(graphics, control.Control);
             }
+        }
 
-            var dc = graphics.GetHdc();
-            try
+        // The controls are drawn on a GDI bitmap that holds the pictures. The device context Graphics.GetHdc hands
+        // out does not: transparent text smoothed there blends with black and comes out bold over a banner.
+        using var bitmap = DrawOver(pictures, dc =>
+        {
+            foreach (var control in drawn.Where(c => !PictureTypes.Contains(c.Control.Type)))
             {
-                foreach (var control in drawn.Where(c => !PictureTypes.Contains(c.Control.Type)))
-                {
-                    painter.Control(dc, control);
-                }
+                painter.Control(dc, control);
             }
-            finally
-            {
-                graphics.ReleaseHdc(dc);
-            }
+        });
 
+        using (var graphics = Graphics.FromImage(bitmap))
+        {
             painter.ButtonPictures(graphics);
         }
 
@@ -102,6 +101,24 @@ public static class DialogRenderer
             painter.Problems);
 
         return new RenderedDialog(png.ToArray(), report);
+    }
+
+    private static Bitmap DrawOver(Bitmap pictures, Action<nint> draw)
+    {
+        var surface = pictures.GetHbitmap();
+        var dc = NativeMethods.CreateCompatibleDC(0);
+        try
+        {
+            var previous = NativeMethods.SelectObject(dc, surface);
+            draw(dc);
+            NativeMethods.SelectObject(dc, previous);
+            return Image.FromHbitmap(surface);
+        }
+        finally
+        {
+            NativeMethods.DeleteDC(dc);
+            NativeMethods.DeleteObject(surface);
+        }
     }
 
     // A list-only combo shows the selected entry's Text; a value with no entry (typed into an editable combo) as is.

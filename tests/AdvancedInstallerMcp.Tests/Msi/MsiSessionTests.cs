@@ -28,6 +28,18 @@ public sealed class MsiSessionTests
         session.GetProperty("NOT_SET").ShouldBe("");
     }
 
+    // MsiOpenPackage answers 1619 for "C:/dir/package.msi", which every other Windows path API accepts.
+    [Fact]
+    public void Opens_a_path_written_with_forward_slashes()
+    {
+        using var fixture = Package();
+        fixture.Build().Dispose();
+
+        using var session = MsiSession.Open(fixture.Path.Replace('\\', '/'));
+
+        session.GetProperty("SERVER").ShouldBe("sql01");
+    }
+
     // Needs the Windows 10 supportedOS entry in this process's manifest, as the server has: without it the engine
     // sees version 6.2 and sets VersionNT = 602.
     [Fact]
