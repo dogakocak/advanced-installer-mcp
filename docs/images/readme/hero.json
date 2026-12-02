@@ -1,0 +1,160 @@
+{
+  "scaling": 150,
+  "spec": {
+    "properties": {
+      "DB_AUTH": "windows",
+      "DB_SERVER": "localhost",
+      "DB_PORT": "1433",
+      "DB_ENCRYPT": "1"
+    },
+    "dialogs": [
+      {
+        "name": "DatabaseDlg",
+        "description": "Where the service keeps its data and how it signs in.",
+        "bannerTitle": "Database connection",
+        "bannerText": "Choose the SQL Server the service will use.",
+        "controls": [
+          {
+            "name": "ServerLabel",
+            "type": "Text",
+            "x": 25,
+            "y": 62,
+            "width": 60,
+            "height": 11,
+            "text": "&Server:"
+          },
+          {
+            "name": "ServerEdit",
+            "type": "Edit",
+            "x": 90,
+            "y": 60,
+            "width": 170,
+            "height": 16,
+            "property": "DB_SERVER",
+            "rationale": "Free text: a host name."
+          },
+          {
+            "name": "PortLabel",
+            "type": "Text",
+            "x": 272,
+            "y": 62,
+            "width": 22,
+            "height": 11,
+            "text": "&Port:"
+          },
+          {
+            "name": "PortEdit",
+            "type": "Edit",
+            "x": 296,
+            "y": 60,
+            "width": 44,
+            "height": 16,
+            "property": "DB_PORT",
+            "rationale": "A number with a default."
+          },
+          {
+            "name": "AuthGroup",
+            "type": "RadioButtonGroup",
+            "x": 25,
+            "y": 88,
+            "width": 315,
+            "height": 34,
+            "property": "DB_AUTH",
+            "rationale": "Two fixed choices.",
+            "items": [
+              {
+                "value": "windows",
+                "text": "&Windows authentication (the service account)"
+              },
+              {
+                "value": "sql",
+                "text": "S&QL Server authentication"
+              }
+            ]
+          },
+          {
+            "name": "UserLabel",
+            "type": "Text",
+            "x": 40,
+            "y": 130,
+            "width": 60,
+            "height": 11,
+            "text": "&User name:"
+          },
+          {
+            "name": "UserEdit",
+            "type": "Edit",
+            "x": 105,
+            "y": 128,
+            "width": 155,
+            "height": 16,
+            "property": "DB_USER",
+            "rationale": "Free text."
+          },
+          {
+            "name": "PasswordLabel",
+            "type": "Text",
+            "x": 40,
+            "y": 152,
+            "width": 60,
+            "height": 11,
+            "text": "Pass&word:"
+          },
+          {
+            "name": "PasswordEdit",
+            "type": "Edit",
+            "x": 105,
+            "y": 150,
+            "width": 155,
+            "height": 16,
+            "attributes": 2097155,
+            "property": "DB_PASSWORD",
+            "rationale": "A secret: masked on screen."
+          },
+          {
+            "name": "EncryptCheck",
+            "type": "CheckBox",
+            "x": 25,
+            "y": 180,
+            "width": 315,
+            "height": 12,
+            "property": "DB_ENCRYPT",
+            "text": "&Encrypt the connection (TLS)",
+            "rationale": "On or off, on by default."
+          },
+          {
+            "name": "TestButton",
+            "type": "PushButton",
+            "x": 25,
+            "y": 202,
+            "width": 90,
+            "height": 17,
+            "text": "&Test connection"
+          }
+        ],
+        "conditions": [
+          {
+            "control": "UserLabel",
+            "action": "Disable",
+            "condition": "DB_AUTH <> \"sql\""
+          },
+          {
+            "control": "UserEdit",
+            "action": "Disable",
+            "condition": "DB_AUTH <> \"sql\""
+          },
+          {
+            "control": "PasswordLabel",
+            "action": "Disable",
+            "condition": "DB_AUTH <> \"sql\""
+          },
+          {
+            "control": "PasswordEdit",
+            "action": "Disable",
+            "condition": "DB_AUTH <> \"sql\""
+          }
+        ]
+      }
+    ]
+  }
+}

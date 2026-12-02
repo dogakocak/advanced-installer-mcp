@@ -1,0 +1,406 @@
+{
+  "scaling": 150,
+  "spec": {
+    "properties": {
+      "G_CHECK": "1",
+      "G_RADIO": "all",
+      "G_EDIT": "localhost",
+      "G_MASKED": "555-0100",
+      "G_PATH": "C:\\Program Files\\Your Application\\",
+      "G_COMBO": "test",
+      "G_LIST": "test"
+    },
+    "dialogs": [
+      {
+        "name": "Text",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "Text",
+            "x": 10,
+            "y": 12,
+            "width": 170,
+            "height": 22,
+            "text": "Text wraps onto a second line when the control is high enough for it."
+          }
+        ]
+      },
+      {
+        "name": "PushButton",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "PushButton",
+            "x": 10,
+            "y": 12,
+            "width": 70,
+            "height": 17,
+            "text": "&Browse..."
+          }
+        ]
+      },
+      {
+        "name": "CheckBox",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "CheckBox",
+            "x": 10,
+            "y": 12,
+            "width": 170,
+            "height": 12,
+            "property": "G_CHECK",
+            "text": "&Start the service after setup"
+          }
+        ]
+      },
+      {
+        "name": "RadioButtonGroup",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "RadioButtonGroup",
+            "x": 10,
+            "y": 6,
+            "width": 170,
+            "height": 32,
+            "property": "G_RADIO",
+            "items": [
+              {
+                "value": "all",
+                "text": "&Everyone on this computer"
+              },
+              {
+                "value": "me",
+                "text": "&Only me"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "GroupBox",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "GroupBox",
+            "x": 10,
+            "y": 6,
+            "width": 170,
+            "height": 30,
+            "text": "Options"
+          }
+        ]
+      },
+      {
+        "name": "Line",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "Line",
+            "x": 10,
+            "y": 20,
+            "width": 170,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "name": "Edit",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "Edit",
+            "x": 10,
+            "y": 12,
+            "width": 170,
+            "height": 16,
+            "property": "G_EDIT"
+          }
+        ]
+      },
+      {
+        "name": "MaskedEdit",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "MaskedEdit",
+            "x": 10,
+            "y": 12,
+            "width": 170,
+            "height": 16,
+            "property": "G_MASKED",
+            "text": "<###-####>"
+          }
+        ]
+      },
+      {
+        "name": "PathEdit",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "PathEdit",
+            "x": 10,
+            "y": 12,
+            "width": 170,
+            "height": 16,
+            "property": "G_PATH"
+          }
+        ]
+      },
+      {
+        "name": "ComboBox",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "ComboBox",
+            "x": 10,
+            "y": 12,
+            "width": 170,
+            "height": 16,
+            "property": "G_COMBO",
+            "items": [
+              {
+                "value": "dev",
+                "text": "Development"
+              },
+              {
+                "value": "test",
+                "text": "Test"
+              },
+              {
+                "value": "prod",
+                "text": "Production"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ListBox",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "ListBox",
+            "x": 10,
+            "y": 6,
+            "width": 170,
+            "height": 30,
+            "property": "G_LIST",
+            "items": [
+              {
+                "value": "dev",
+                "text": "Development"
+              },
+              {
+                "value": "test",
+                "text": "Test"
+              },
+              {
+                "value": "prod",
+                "text": "Production"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ListView",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "ListView",
+            "x": 10,
+            "y": 6,
+            "width": 170,
+            "height": 30,
+            "property": "G_LISTVIEW"
+          }
+        ]
+      },
+      {
+        "name": "SelectionTree",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "SelectionTree",
+            "x": 10,
+            "y": 6,
+            "width": 170,
+            "height": 30
+          }
+        ]
+      },
+      {
+        "name": "DirectoryList",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "DirectoryList",
+            "x": 10,
+            "y": 6,
+            "width": 170,
+            "height": 30,
+            "property": "G_DIRECTORYLIST"
+          }
+        ]
+      },
+      {
+        "name": "DirectoryCombo",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "DirectoryCombo",
+            "x": 10,
+            "y": 12,
+            "width": 170,
+            "height": 16,
+            "property": "G_DIRECTORYCOMBO"
+          }
+        ]
+      },
+      {
+        "name": "VolumeCostList",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "VolumeCostList",
+            "x": 10,
+            "y": 6,
+            "width": 170,
+            "height": 30
+          }
+        ]
+      },
+      {
+        "name": "VolumeSelectCombo",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "VolumeSelectCombo",
+            "x": 10,
+            "y": 12,
+            "width": 170,
+            "height": 16,
+            "property": "G_VOLUMESELECTCOMBO"
+          }
+        ]
+      },
+      {
+        "name": "ProgressBar",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "ProgressBar",
+            "x": 10,
+            "y": 12,
+            "width": 170,
+            "height": 16
+          }
+        ]
+      },
+      {
+        "name": "ScrollableText",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "ScrollableText",
+            "x": 10,
+            "y": 6,
+            "width": 170,
+            "height": 30
+          }
+        ]
+      },
+      {
+        "name": "Billboard",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "Billboard",
+            "x": 10,
+            "y": 6,
+            "width": 170,
+            "height": 30
+          }
+        ]
+      },
+      {
+        "name": "Hyperlink",
+        "frame": "none",
+        "width": 190,
+        "height": 42,
+        "controls": [
+          {
+            "name": "Sample",
+            "type": "Hyperlink",
+            "x": 10,
+            "y": 12,
+            "width": 170,
+            "height": 16
+          }
+        ]
+      }
+    ]
+  }
+}
