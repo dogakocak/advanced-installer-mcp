@@ -167,6 +167,103 @@ public sealed class DialogRendererTests
         InkRows(image, box).ShouldNotBeEmpty();
     }
 
+    private static int Count(Bitmap image, Rectangle area, int sysColor)
+    {
+        var color = ColorTranslator.FromWin32(GetSysColor(sysColor)).ToArgb();
+        return Enumerable.Range(area.Top, area.Height)
+            .Sum(y => Enumerable.Range(area.Left, area.Width).Count(x => image.GetPixel(x, y).ToArgb() == color));
+    }
+
+    // Lines of text inside a white box: runs of rows that have dark pixels.
+    private static int TextLines(Bitmap image, Rectangle area)
+    {
+        var rows = Enumerable.Range(area.Top, area.Height)
+            .Where(y => Enumerable.Range(area.Left, area.Width).Any(x => image.GetPixel(x, y).GetBrightness() < 0.5f))
+            .ToList();
+        return rows.Count == 0 ? 0 : 1 + rows.Zip(rows.Skip(1)).Count(pair => pair.Second > pair.First + 1);
+    }
+
+    private static TestPackage WithEnvironmentList(TestPackage fixture) => fixture
+        .WithControl(ConnectionDialogs.Fixed, "Environment", "ListBox", 25, 190, 150, 50, property: "ENVIRONMENT")
+        .WithListBoxItem("ENVIRONMENT", 1, "dev", "Development")
+        .WithListBoxItem("ENVIRONMENT", 2, "test", "Test")
+        .WithListBoxItem("ENVIRONMENT", 3, "prod", "Production");
+
+    [Fact]
+    public void A_list_box_shows_its_entries_one_per_line()
+    {
+        using var fixture = WithEnvironmentList(ConnectionDialogs.Create());
+
+        var (result, image) = Render(fixture, ConnectionDialogs.Fixed);
+
+        result.Report.Placeholders.ShouldBeEmpty();
+        TextLines(image, Rectangle.Inflate(Pixels(25, 190, 150, 50), -6, -6)).ShouldBe(3);
+        Count(image, Pixels(25, 190, 150, 50), 13).ShouldBe(0);
+    }
+
+    [Fact]
+    public void List_entries_are_sorted_by_text_unless_the_control_keeps_their_order()
+    {
+        ListItem[] inOrder = [new("1", "Test"), new("2", "development"), new("3", "Production")];
+
+        DialogRenderer.ListEntries(inOrder, keepOrder: false).Select(i => i.Text).ShouldBe(["development", "Production", "Test"]);
+        DialogRenderer.ListEntries(inOrder, keepOrder: true).ShouldBe(inOrder);
+    }
+
+    [Fact]
+    public void A_list_box_highlights_the_entry_its_property_selects()
+    {
+        using var fixture = WithEnvironmentList(ConnectionDialogs.Create()).WithProperty("ENVIRONMENT", "test");
+
+        var (_, image) = Render(fixture, ConnectionDialogs.Fixed);
+
+        Count(image, Pixels(25, 190, 150, 50), 13).ShouldBeGreaterThan(100);
+    }
+
+    [Fact]
+    public void A_hyperlink_shows_its_link_text_in_the_link_colour()
+    {
+        using var fixture = ConnectionDialogs.Create()
+            .WithControl(ConnectionDialogs.Fixed, "Docs", "Hyperlink", 25, 200, 250, 12,
+                "See <a href=\"https://example.com/docs\">the documentation</a> first.");
+
+        var (result, image) = Render(fixture, ConnectionDialogs.Fixed);
+
+        result.Report.Placeholders.ShouldBeEmpty();
+        var area = Pixels(25, 200, 250, 12);
+        Count(image, area, 26).ShouldBeGreaterThan(20);
+        // "See " comes before the link and is not in the link colour.
+        Count(image, area with { Width = 12 }, 26).ShouldBe(0);
+        InkRows(image, area with { Width = 12 }).ShouldNotBeEmpty();
+    }
+
+    [Fact]
+    public void A_progress_bar_is_an_empty_bar()
+    {
+        using var fixture = ConnectionDialogs.Create()
+            .WithControl(ConnectionDialogs.Fixed, "Progress", "ProgressBar", 25, 200, 250, 10);
+
+        var (result, image) = Render(fixture, ConnectionDialogs.Fixed);
+
+        result.Report.Placeholders.ShouldBeEmpty();
+        var bar = Pixels(25, 200, 250, 10);
+        InkRows(image, bar).ShouldNotBeEmpty();
+        Count(image, bar, 17).ShouldBe(0);
+    }
+
+    [Fact]
+    public void Scrollable_text_shows_the_words_of_its_rich_text()
+    {
+        using var fixture = ConnectionDialogs.Create()
+            .WithControl(ConnectionDialogs.Fixed, "License", "ScrollableText", 25, 190, 250, 50,
+                @"{\rtf1\ansi{\fonttbl{\f0 Arial;}}\f0\fs20 First paragraph.\par Second paragraph.}");
+
+        var (result, image) = Render(fixture, ConnectionDialogs.Fixed);
+
+        result.Report.Placeholders.ShouldBeEmpty();
+        TextLines(image, Rectangle.Inflate(Pixels(25, 190, 250, 50), -8, -8)).ShouldBe(2);
+    }
+
     [Fact]
     public void Pictures_come_from_the_Binary_table()
     {

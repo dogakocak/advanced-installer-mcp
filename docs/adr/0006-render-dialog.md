@@ -58,7 +58,13 @@ Client area only, in the same pixel space as `lint_dialog`; no title bar or wind
 |---|---|---|
 | Faithful | Text, PushButton, CheckBox, RadioButtonGroup (its RadioButton rows), GroupBox, Line, Bitmap, Icon | Text as above; buttons, boxes and radios from the theme (default button state for `Control_Default`, checked state from the property value); pictures decoded from `Binary`, stretched unless `FixedSize`; `ElevationShield` from the system shield icon; disabled controls in the disabled state and gray text |
 | Frame and value | Edit, PathEdit, MaskedEdit, ComboBox | Themed edit/combo frame with the property's value (dots for `Password`) |
-| Labelled placeholder | ListBox, ListView, SelectionTree, DirectoryList, DirectoryCombo, VolumeCostList, VolumeSelectCombo, ProgressBar, ScrollableText, Billboard, Hyperlink, anything unknown | Sunken frame with the type name inside, so the layout is right and nobody mistakes it for content |
+| Simpler form | ListBox, ScrollableText, Hyperlink, ProgressBar | ListBox: its `ListBox` rows one per line in a sunken frame, sorted by text unless the control has `Sorted`, the entry the property selects highlighted, entries that do not fit cut off. ScrollableText: the words of its rich text in the default font, wrapped and cut off at the bottom. Hyperlink: one line, the `<a>` parts underlined in the link colour. ProgressBar: the empty themed bar |
+| Labelled placeholder | ListView, SelectionTree, DirectoryList, DirectoryCombo, VolumeCostList, VolumeSelectCombo, Billboard, anything unknown | Sunken frame with the type name inside, so the layout is right and nobody mistakes it for content |
+
+*Amended 2026-12-02:* ListBox, ScrollableText, Hyperlink and ProgressBar moved from placeholders to the
+"Simpler form" row: their content is in the package, so a frame with the type name hid what the page says.
+A disabled Edit or ComboBox is drawn with a border and the dialog colour inside (the theme's disabled edit
+text part paints a selection colour on Windows 11); this look was not compared with msiexec.
 
 Pictures are drawn first, text and controls on top, so labels over banners stay readable as they are on screen.
 A `Transparent` Text control does not erase its background; an opaque one fills its rectangle with the dialog

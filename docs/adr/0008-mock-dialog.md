@@ -87,7 +87,7 @@ Refused with an `McpException` that says what is allowed:
   execute sequence (ADR 0009);
 - a control outside the dialog is not refused: it is a `lint_dialog` finding, so the user sees it on the page.
 
-Types the renderer does not draw (feature tree, volume lists, progress bar, billboard) are accepted and drawn as
+Types the renderer does not draw (feature tree, volume lists, billboard) are accepted and drawn as
 labelled frames, as `render_dialog` does.
 
 ### Tool contract

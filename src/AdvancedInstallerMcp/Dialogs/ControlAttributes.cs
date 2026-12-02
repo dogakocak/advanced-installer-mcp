@@ -17,6 +17,9 @@ public static class ControlAttributes
 
     // Edit
     public const int Multiline = 0x00010000;
+
+    // ListBox, ListView, ComboBox: entries stay in their Order. Without it Windows Installer sorts them by text.
+    public const int Sorted = 0x00010000;
     public const int Password = 0x00200000;
 
     // PushButton, CheckBox, RadioButton

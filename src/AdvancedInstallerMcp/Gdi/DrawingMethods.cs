@@ -11,8 +11,11 @@ internal static partial class NativeMethods
     // GetSysColor indexes.
     public const int ColorWindow = 5;
     public const int ColorWindowText = 8;
+    public const int ColorHighlight = 13;
+    public const int ColorHighlightText = 14;
     public const int ColorBtnFace = 15;
     public const int ColorGrayText = 17;
+    public const int ColorHotlight = 26;
 
     public const int Transparent = 1;
 
@@ -48,6 +51,7 @@ internal static partial class NativeMethods
     public const int EpsnDisabled = 4;
     public const int CpDropDownButtonRight = 6;
     public const int CbxsNormal = 1;
+    public const int PpBar = 1;
     public const int TsDraw = 2;
 
     [StructLayout(LayoutKind.Sequential)]

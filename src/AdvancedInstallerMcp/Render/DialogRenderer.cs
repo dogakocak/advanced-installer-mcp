@@ -126,6 +126,10 @@ public static class DialogRenderer
     internal static string ComboText(DialogPackage package, string? property, string value) =>
         property is null ? value : package.ComboItems(property).FirstOrDefault(i => i.Value == value)?.Text ?? value;
 
+    // A list shows its entries by text unless the control has the Sorted attribute, which keeps their Order.
+    internal static IReadOnlyList<ListItem> ListEntries(IReadOnlyList<ListItem> inOrder, bool keepOrder) =>
+        keepOrder ? inOrder : inOrder.OrderBy(i => i.Text, StringComparer.CurrentCultureIgnoreCase).ToList();
+
     private sealed class Painter(DialogPackage package, DialogState state, int dpi) : IDisposable
     {
         private readonly Dictionary<(string Face, int Size, TextStyleBits Bits), FontHandle> _fonts = [];
@@ -133,6 +137,7 @@ public static class DialogRenderer
         private nint _buttonTheme;
         private nint _editTheme;
         private nint _comboTheme;
+        private nint _progressTheme;
 
         public List<RenderedFont> Fonts { get; } = [];
 
@@ -148,6 +153,8 @@ public static class DialogRenderer
 
         private nint ComboTheme => _comboTheme = _comboTheme != 0 ? _comboTheme : NativeMethods.OpenThemeDataForDpi(0, "Combobox", (uint)dpi);
 
+        private nint ProgressTheme => _progressTheme = _progressTheme != 0 ? _progressTheme : NativeMethods.OpenThemeDataForDpi(0, "Progress", (uint)dpi);
+
         public void Dispose()
         {
             foreach (var font in _fonts.Values)
@@ -155,7 +162,7 @@ public static class DialogRenderer
                 font.Dispose();
             }
 
-            foreach (var theme in new[] { _buttonTheme, _editTheme, _comboTheme }.Where(t => t != 0))
+            foreach (var theme in new[] { _buttonTheme, _editTheme, _comboTheme, _progressTheme }.Where(t => t != 0))
             {
                 NativeMethods.CloseThemeData(theme);
             }
@@ -193,6 +200,18 @@ public static class DialogRenderer
                     break;
                 case var type when EditTypes.Contains(type):
                     Edit(dc, control, rect, state.Enabled);
+                    break;
+                case "ListBox":
+                    ListBox(dc, control, rect, state.Enabled);
+                    break;
+                case "Hyperlink":
+                    Hyperlink(dc, control, rect, state.Enabled);
+                    break;
+                case "ProgressBar":
+                    NativeMethods.DrawThemeBackground(ProgressTheme, dc, NativeMethods.PpBar, 0, ref rect, 0);
+                    break;
+                case "ScrollableText":
+                    ScrollableText(dc, control, rect);
                     break;
                 default:
                     Placeholder(dc, control, rect);
@@ -464,7 +483,132 @@ public static class DialogRenderer
                 NativeMethods.DtNoPrefix | NativeMethods.DtSingleLine | NativeMethods.DtVCenter | NativeMethods.DtEndEllipsis, enabled);
         }
 
-        // Controls whose content comes from the install (feature trees, disk lists, progress, billboards): the frame is
+        // The entries of the ListBox table, one per line, the one the property selects highlighted. Entries that do
+        // not fit are cut off; the real control would scroll.
+        private void ListBox(nint dc, Control control, Rect rect, bool enabled)
+        {
+            Fill(dc, rect, NativeMethods.ColorWindow);
+            NativeMethods.DrawEdge(dc, ref rect, NativeMethods.EdgeSunken, NativeMethods.BfRect);
+            if (control.Property is null)
+            {
+                return;
+            }
+
+            var inner = Inset(rect, Scale(2));
+            var lineHeight = LineHeight(dc, "");
+            var selected = PropertyValue(control.Property);
+            var saved = NativeMethods.SaveDC(dc);
+            try
+            {
+                NativeMethods.IntersectClipRect(dc, inner.Left, inner.Top, inner.Right, inner.Bottom);
+                var top = inner.Top;
+                foreach (var item in ListEntries(package.ListBoxItems(control.Property), control.Has(ControlAttributes.Sorted)))
+                {
+                    var row = inner with { Top = top, Bottom = top + lineHeight };
+                    var isSelected = item.Value == selected;
+                    if (isSelected)
+                    {
+                        Fill(dc, row, enabled ? NativeMethods.ColorHighlight : NativeMethods.ColorBtnFace);
+                    }
+
+                    var color = !enabled ? NativeMethods.ColorGrayText
+                        : isSelected ? NativeMethods.ColorHighlightText
+                        : NativeMethods.ColorWindowText;
+                    Draw(dc, FontFor(null), item.Text, row with { Left = row.Left + Scale(2) },
+                        NativeMethods.DtNoPrefix | NativeMethods.DtSingleLine, NativeMethods.GetSysColor(color), clip: false);
+                    top += lineHeight;
+                }
+            }
+            finally
+            {
+                NativeMethods.RestoreDC(dc, saved);
+            }
+        }
+
+        // Text with <a href="...">links</a>: the links underlined in the link colour, the rest as plain text, on
+        // one line.
+        private void Hyperlink(nint dc, Control control, Rect rect, bool enabled)
+        {
+            var parsed = ControlText.Parse(control.Text, state.Properties);
+            var (text, unresolved) = FormattedText.ResolveForDisplay(parsed.DisplayText, state.Properties);
+            Unresolved.UnionWith(unresolved);
+
+            var font = FontResolver.Resolve(parsed.StyleName, package.TextStyles, package.DefaultUIFont);
+            var plainFont = Handle(font);
+            var linkFont = Handle(font with { Bits = font.Bits | TextStyleBits.Underline });
+            var plainColor = NativeMethods.GetSysColor(enabled ? NativeMethods.ColorWindowText : NativeMethods.ColorGrayText);
+            var linkColor = NativeMethods.GetSysColor(enabled ? NativeMethods.ColorHotlight : NativeMethods.ColorGrayText);
+            const uint format = NativeMethods.DtNoPrefix | NativeMethods.DtSingleLine;
+
+            var saved = NativeMethods.SaveDC(dc);
+            try
+            {
+                NativeMethods.IntersectClipRect(dc, rect.Left, rect.Top, rect.Right, rect.Bottom);
+                var left = rect.Left;
+                foreach (var (part, isLink) in LinkParts(text))
+                {
+                    var partFont = isLink ? linkFont : plainFont;
+                    var measured = new Rect { Right = 10_000 };
+                    var previous = NativeMethods.SelectObject(dc, partFont.DangerousGetHandle());
+                    NativeMethods.DrawText(dc, part, part.Length, ref measured, format | NativeMethods.DtCalcRect);
+                    NativeMethods.SelectObject(dc, previous);
+
+                    Draw(dc, partFont, part, rect with { Left = left, Right = left + measured.Right },
+                        format, isLink ? linkColor : plainColor, clip: false);
+                    left += measured.Right;
+                }
+            }
+            finally
+            {
+                NativeMethods.RestoreDC(dc, saved);
+            }
+        }
+
+        // "See <a href="x">the page</a>." → ("See ", plain), ("the page", link), (".", plain).
+        internal static IEnumerable<(string Text, bool IsLink)> LinkParts(string text)
+        {
+            var position = 0;
+            foreach (System.Text.RegularExpressions.Match link in System.Text.RegularExpressions.Regex.Matches(
+                text, @"<a\b[^>]*>(.*?)</a>", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Singleline))
+            {
+                if (link.Index > position)
+                {
+                    yield return (text[position..link.Index], false);
+                }
+
+                if (link.Groups[1].Length > 0)
+                {
+                    yield return (link.Groups[1].Value, true);
+                }
+
+                position = link.Index + link.Length;
+            }
+
+            if (position < text.Length)
+            {
+                yield return (text[position..], false);
+            }
+        }
+
+        // The words of the control's rich text in the default font, cut off at the bottom; the real control keeps
+        // the text's own formatting and scrolls.
+        private void ScrollableText(nint dc, Control control, Rect rect)
+        {
+            Fill(dc, rect, NativeMethods.ColorWindow);
+            NativeMethods.DrawEdge(dc, ref rect, NativeMethods.EdgeSunken, NativeMethods.BfRect);
+
+            var text = RtfText.Plain(control.Text);
+            if (text.Length == 0)
+            {
+                return;
+            }
+
+            Draw(dc, FontFor(null), text, Inset(rect, Scale(5)),
+                NativeMethods.DtNoPrefix | NativeMethods.DtWordBreak | NativeMethods.DtEditControl,
+                NativeMethods.GetSysColor(NativeMethods.ColorWindowText), clip: true);
+        }
+
+        // Controls whose content comes from the install (feature trees, disk lists, billboards): the frame is
         // right, the inside says what it is, so nobody takes it for the real content.
         private void Placeholder(nint dc, Control control, Rect rect)
         {
@@ -565,9 +709,11 @@ public static class DialogRenderer
         private (string Text, IReadOnlyList<string> Unresolved) Display(string rawText) =>
             FormattedText.ResolveForDisplay(ControlText.Parse(rawText, state.Properties).DisplayText, state.Properties);
 
-        private FontHandle FontFor(string? styleName)
+        private FontHandle FontFor(string? styleName) =>
+            Handle(FontResolver.Resolve(styleName, package.TextStyles, package.DefaultUIFont));
+
+        private FontHandle Handle(ResolvedFont font)
         {
-            var font = FontResolver.Resolve(styleName, package.TextStyles, package.DefaultUIFont);
             var key = (font.FaceName, font.Size, font.Bits);
             if (_fonts.TryGetValue(key, out var handle))
             {
@@ -578,8 +724,13 @@ public static class DialogRenderer
             _fonts[key] = handle;
 
             var actual = TextMeasurer.Measure("x", font, dpi, 100, MeasureOptions.None).FaceName;
-            Fonts.Add(new RenderedFont(font.FaceName, font.Size, font.Bits.HasFlag(TextStyleBits.Bold), actual,
-                !string.Equals(actual, font.FaceName, StringComparison.OrdinalIgnoreCase)));
+            var rendered = new RenderedFont(font.FaceName, font.Size, font.Bits.HasFlag(TextStyleBits.Bold), actual,
+                !string.Equals(actual, font.FaceName, StringComparison.OrdinalIgnoreCase));
+            if (!Fonts.Contains(rendered))
+            {
+                Fonts.Add(rendered); // an underlined variant is the same font to the report
+            }
+
             return handle;
         }
 

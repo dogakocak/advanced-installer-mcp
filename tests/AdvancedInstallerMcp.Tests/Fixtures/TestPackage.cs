@@ -123,6 +123,12 @@ public sealed class TestPackage : IDisposable
         return this;
     }
 
+    public TestPackage WithListBoxItem(string property, int order, string value, string? text = null)
+    {
+        _rows.ListBoxItems.Add(new ListItemRow(property, order, value, text));
+        return this;
+    }
+
     public MsiDatabase Build()
     {
         PackageWriter.Write(Path, _rows);
