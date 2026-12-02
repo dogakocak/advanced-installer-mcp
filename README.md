@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/readme/mock-database.png" width="560" alt="A setup wizard page 'Database connection' with server and port boxes, two radio buttons, disabled user name and password boxes, a check box and Back / Next / Cancel buttons">
+  <img src="docs/images/readme/mock-database.png" width="493" alt="A setup wizard page 'Database connection' with server and port boxes, two radio buttons, disabled user name and password boxes, a check box and Back / Next / Cancel buttons">
 </p>
 
 <p align="center">
