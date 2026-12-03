@@ -56,7 +56,7 @@
 ## How it fits together
 
 ```mermaid
-flowchart LR
+flowchart TD
     wire([Agent draws the screens<br>as an HTML wireframe]) --> approve{You approve}
     approve -- change it --> wire
     approve -- yes --> mock[mock_dialog<br>draw + lint the agreed pages]
