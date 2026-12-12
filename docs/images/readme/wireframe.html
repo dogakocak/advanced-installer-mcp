@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database connection wireframe</title>
+<!--
+  The README's pictures of the Database connection page (docs/images/readme/hero.json), drawn with the skill's
+  wireframe kit (skills/advanced-installer/wireframe-template.html) in its dark colours: the screen an agent shows
+  for approval before anything is built. Each .shot is captured on its own at device scale 2:
+    wireframe-database.png      #opens   the page as it opens
+    wireframe-database-sql.png  #sql     the same page with SQL Server authentication chosen
+  The style block below is the kit's, with the dark :root block made the only one.
+-->
+<style>
+:root{--surface-1:#151515;--surface-2:#1e1e1d;--text-primary:#ecebe6;--text-secondary:#b4b3ac;
+  --text-muted:#7b7974;--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.2);--border-stronger:rgba(255,255,255,.4);--fill-success:#0ca30c}
+body{margin:0;background:var(--surface-1);color:var(--text-primary);font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.cap{font-size:13px;color:var(--text-secondary);margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlg{background:var(--surface-2);border:.5px solid var(--border-strong);border-radius:4px;font-size:12px;overflow:hidden;
+  aspect-ratio:370/270;display:flex;flex-direction:column;container-type:inline-size}
+.dlg>*{font-size:clamp(9.5px,2.9cqw,12px)}
+.hd{padding:6px 14px;line-height:1.35;border-bottom:.5px solid var(--border-strong);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hd b{font-weight:500;display:block}.hd span{color:var(--text-secondary)}
+.lg{width:22px;height:22px;flex-shrink:0;border:.5px dashed var(--border-stronger);border-radius:2px}
+.bd{padding:8px 14px;flex:1;min-height:0;line-height:1.35}
+.side{display:grid;grid-template-columns:90px 1fr;flex:1;min-height:0}.side>div:last-child{padding:14px}
+.bmp{border-right:.5px dashed var(--border-stronger);background:var(--surface-1)}
+.big{font-weight:500;font-size:1.25em;line-height:1.3}
+.ed{border:.5px solid var(--border-stronger);padding:0 6px;border-radius:2px;min-height:1.6em}
+.row{display:flex;gap:6px;align-items:center}
+.lb{white-space:nowrap;flex-shrink:0}
+.sub{padding-left:20px}
+.dis{color:var(--text-muted)}.dis .ed{border-color:var(--border)}
+.hint{color:var(--text-secondary);font-size:.92em}
+.scroll{height:86px;overflow:hidden;font-size:11px;color:var(--text-secondary);line-height:1.5;padding:4px 6px}
+.bar{height:12px;border:.5px solid var(--border-stronger);border-radius:2px}.bar i{display:block;height:100%;width:40%;background:var(--fill-success)}
+.btn{border:.5px solid var(--border-stronger);border-radius:3px;padding:2px 10px;font-size:.92em;display:inline-block;background:var(--surface-1);white-space:nowrap}
+.off{color:var(--text-muted);border-color:var(--border)}
+.ft{border-top:.5px solid var(--border-strong);padding:5px 14px;text-align:right;line-height:1.35}
+</style>
+<style>
+/* For the pictures only: one fixed-width column per shot, spacing between rows in em. */
+.shot{width:400px;padding:14px 16px 16px;background:var(--surface-1)}
+.bd>*+*{margin-top:.55em}
+.lbw{width:5.6em}
+</style>
+</head>
+<body><main>
+
+<div class="shot" id="opens"><p class="cap">1 — Database connection, as it opens</p><div class="dlg">
+  <div class="hd"><div><b>Database connection</b><span>Choose the SQL Server the service will use.</span></div><div class="lg"></div></div>
+  <div class="bd">
+    <div class="row"><span class="lb lbw">Server:</span><span class="ed" style="flex:1">localhost</span><span class="lb">&nbsp;Port:</span><span class="ed" style="width:3.4em">1433</span></div>
+    <div><div>◉ Windows authentication (the service account)</div><div>○ SQL Server authentication</div></div>
+    <div class="sub dis">
+      <div class="row"><span class="lb lbw">User name:</span><span class="ed" style="flex:1"></span></div>
+      <div class="row" style="margin-top:.35em"><span class="lb lbw">Password:</span><span class="ed" style="flex:1"></span></div>
+    </div>
+    <div>☑ Encrypt the connection (TLS)</div>
+    <div><span class="btn">Test connection</span></div>
+  </div>
+  <div class="ft"><span class="btn off">&lt; Back</span> <span class="btn">Next &gt;</span> &nbsp;<span class="btn">Cancel</span></div>
+</div></div>
+
+<div class="shot" id="sql"><p class="cap">2 — Same page, SQL Server authentication chosen</p><div class="dlg">
+  <div class="hd"><div><b>Database connection</b><span>Choose the SQL Server the service will use.</span></div><div class="lg"></div></div>
+  <div class="bd">
+    <div class="row"><span class="lb lbw">Server:</span><span class="ed" style="flex:1">db01.contoso.local</span><span class="lb">&nbsp;Port:</span><span class="ed" style="width:3.4em">1433</span></div>
+    <div><div>○ Windows authentication (the service account)</div><div>◉ SQL Server authentication</div></div>
+    <div class="sub">
+      <div class="row"><span class="lb lbw">User name:</span><span class="ed" style="flex:1">svc_reporting</span></div>
+      <div class="row" style="margin-top:.35em"><span class="lb lbw">Password:</span><span class="ed" style="flex:1">••••••••••</span></div>
+    </div>
+    <div>☑ Encrypt the connection (TLS)</div>
+    <div><span class="btn">Test connection</span></div>
+  </div>
+  <div class="ft"><span class="btn off">&lt; Back</span> <span class="btn">Next &gt;</span> &nbsp;<span class="btn">Cancel</span></div>
+</div></div>
+
+</main></body>
+</html>

@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.png">
+    <img src="docs/images/logo.png" width="260" alt="A sketched setup wizard window; a blue arrow whose tail is a cable ending in a plug clicks its Next button">
+  </picture>
+</p>
+
 <h1 align="center">advanced-installer-mcp</h1>
 
 <p align="center">
@@ -15,13 +22,18 @@
   <img alt="Status: early development" src="https://img.shields.io/badge/status-early%20development-orange">
 </p>
 
-<p align="center">
-  <img src="docs/images/readme/mock-database.png" width="493" alt="A setup wizard page 'Database connection' with server and port boxes, two radio buttons, disabled user name and password boxes, a check box and Back / Next / Cancel buttons">
-</p>
+<table align="center">
+  <tr>
+    <td><img src="docs/images/readme/wireframe-database.png" width="432" alt="Dark wireframe of a setup page 'Database connection': server and port boxes, Windows authentication selected, user name and password disabled, a check box, a Test connection button and Back / Next / Cancel"></td>
+    <td><img src="docs/images/readme/wireframe-database-sql.png" width="432" alt="The same wireframe with SQL Server authentication selected: user name filled in, password shown as dots"></td>
+  </tr>
+</table>
 
 <p align="center">
-  <sub>A page that does not exist yet, drawn by <code>mock_dialog</code> from <a href="docs/images/readme/hero.json">a JSON spec</a>:
-  no project edited, nothing built, nothing installed.</sub>
+  <sub>A page that does not exist yet, as the agent shows it for approval: the <a href="#skill">skill</a>'s
+  <a href="docs/images/readme/wireframe.html">HTML wireframe</a>, one picture per state. Once you agree,
+  <a href="#mock_dialog"><code>mock_dialog</code></a> draws the same page from <a href="docs/images/readme/hero.json">a JSON spec</a>
+  as Windows Installer shows it. No project edited, nothing built, nothing installed.</sub>
 </p>
 
 ## Coffee
